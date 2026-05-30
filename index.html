@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RealBliss – Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #faf9f7;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    header {
+      text-align: center;
+      padding: 48px 24px 32px;
+    }
+
+    .parent-logo {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .parent-logo .emblem {
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .parent-logo .emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .parent-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #1a1a1a;
+    }
+
+    .parent-tagline {
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #888;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #b8860b, transparent);
+      margin: 0 auto 12px;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 48px;
+    }
+
+    /* ── Cards ── */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px 64px;
+    }
+
+    .cards {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 800px;
+      width: 100%;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 48px 40px 36px;
+      width: 300px;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 2px 24px rgba(0,0,0,0.07);
+      border: 1.5px solid #f0ede8;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.13);
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    /* Marswell accent */
+    .card.marswell::before { background: linear-gradient(90deg, #1a6b3a, #2e9e5b); }
+    .card.marswell:hover { border-color: #c8e6d4; }
+
+    /* Silverbake accent */
+    .card.silverbake::before { background: linear-gradient(90deg, #b8860b, #d4a017); }
+    .card.silverbake:hover { border-color: #f0e0a0; }
+
+    .logo-img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      margin: 0 auto 24px;
+      display: block;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #bbb;
+      margin-bottom: 20px;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: #777;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .visit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border-radius: 50px;
+      border: 1.5px solid;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .marswell .visit-btn {
+      color: #1a6b3a;
+      border-color: #1a6b3a;
+    }
+    .marswell:hover .visit-btn {
+      background: #1a6b3a;
+      color: #fff;
+    }
+
+    .silverbake .visit-btn {
+      color: #b8860b;
+      border-color: #b8860b;
+    }
+    .silverbake:hover .visit-btn {
+      background: #b8860b;
+      color: #fff;
+    }
+
+    .visit-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.2s;
+    }
+
+    .card:hover .visit-btn svg {
+      transform: translateX(3px);
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 20px 24px 32px;
+      font-size: 12px;
+      color: #ccc;
+      letter-spacing: 1px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 680px) {
+      .cards { gap: 24px; }
+      .card { width: 100%; max-width: 320px; padding: 40px 28px 32px; }
+      .parent-name { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Parent Brand -->
+  <header>
+    <div class="parent-logo">
+      <div class="emblem">
+        <img src="public/realbliss-logo.png" alt="RealBliss" />
+      </div>
+      <!-- <div class="parent-name">REALBLISS</div>
+      <div class="parent-tagline">Group of Companies</div> -->
+    </div>
+
+    <br/>
+    <div class="divider"></div>
+    <p class="section-label">Our Brands</p>
+  </header>
+
+  <!-- Two Brand Cards -->
+  <main>
+    <div class="cards">
+
+      <!-- Marswell Foods -->
+      <a class="card marswell" href="https://marswellfoods.com" target="_blank" rel="noopener">
+        <img class="logo-img" src="public/marswell-logo.png" alt="Marswell Foods" />
+        <div class="card-title">Marswell Foods</div>
+        <div class="card-sub">Food & Beverages</div>
+        <span class="visit-btn">
+          Visit Website
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+
+      <!-- Silver Bake Foods -->
+      <a class="card silverbake" href="https://silverbakefoods.com" target="_blank" rel="noopener">
+        <img class="logo-img" src="public/silverbake-logo.webp" alt="Silver Bake Foods" />
+        <div class="card-title">Silver Bake Foods</div>
+        <div class="card-sub">Bakery Solutions</div>
+        <span class="visit-btn">
+          Visit Website
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 RealBliss Group &nbsp;·&nbsp; All Rights Reserved
+  </footer>
+
+</body>
+</html>
